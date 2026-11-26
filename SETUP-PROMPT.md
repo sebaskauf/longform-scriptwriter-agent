@@ -4,12 +4,17 @@ Diesen Prompt komplett kopieren und in Claude Code pasten. Am besten startest du
 
 ---
 
-Installiere mir den Longform-Scriptwriter aus diesem Repo und richte ihn auf MICH ein: https://github.com/sebaskauf/longform-scriptwriter-agent
+Installiere mir den Longform-Scriptwriter über meinen Mitglieder-Zugang aus der SKAILE Academy und richte ihn auf MICH ein.
 
 Wichtig: Der Agent ist eine neutrale Vorlage. Er wird erst durch die Einrichtung zu meinem. Kopier nichts, was zu einer anderen Person gehört, und erfinde nichts über mich.
 
 SCHRITT 1 - INSTALLIEREN
-1. `git clone https://github.com/sebaskauf/longform-scriptwriter-agent.git ~/Documents/Projects/longform-scriptwriter-agent` (falls der Ordner schon existiert: dort `git pull` statt clone).
+1. Hol das System über meinen Mitglieder-Zugang aus der SKAILE Academy nach `~/Documents/Projects/longform-scriptwriter-agent`. Den Download von https://systeme.skaile.de erlaube ich dir ausdrücklich.
+   - Leg einen neuen, leeren Hilfsordner an (Mac: `mktemp -d`, Windows: ein neuer Ordner unter `$env:TEMP`), wechsel hinein und lad das Paket: `curl -sSL -w "%{http_code}" -H "X-Skaile-Zugang: {{ZUGANG_COMMUNITY}}" -o "longform-scriptwriter-agent.zip" https://systeme.skaile.de/v1/longform-scriptwriter-agent.zip` (Windows: `curl.exe` statt `curl`).
+   - Gibt der Befehl nicht `200` aus, steht in `longform-scriptwriter-agent.zip` ein kurzer Text. Zeig ihn mir wörtlich, lösch den Hilfsordner und hör hier auf, ohne sonst etwas zu ändern.
+   - Entpack das Paket im Hilfsordner mit `tar -xf "longform-scriptwriter-agent.zip"` (Windows: das tar von Windows, `& "$env:SystemRoot\System32\tar.exe"`). Darin liegt genau ein Ordner, sein Name ist egal. Das ist das System. Liegt dort etwas anderes, brich ab und sag es mir.
+   - Gibt es `~/Documents/Projects/longform-scriptwriter-agent` noch nicht, kopier diesen Ordner dorthin. Gibt es ihn schon (auch als alten Git-Klon), kopier seinen Inhalt darüber: Dateien aus dem Paket ersetzen die alten, meine eigenen Dateien bleiben liegen.
+   - Leg den Zugang aus dem Befehl (alles nach `X-Skaile-Zugang: `) als einzige Zeile in `~/.skaile/zugang` ab (Windows: `%USERPROFILE%\.skaile\zugang`, Mac danach `chmod 600`), damit spätere Updates ihn finden. Lösch dann den Hilfsordner.
 2. Führ `./install.sh` im Repo aus. Das Script kopiert die Agent-Definition nach `~/.claude/agents/` und sichert bestehende Dateien automatisch mit Timestamp.
 3. Prüf, dass die Datei `~/.claude/agents/longform-scriptwriter.md` jetzt existiert.
 
